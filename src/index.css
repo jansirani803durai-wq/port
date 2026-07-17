@@ -1,0 +1,125 @@
+@import "tailwindcss";
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.field {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  padding: 0.85rem 1rem;
+  outline: none;
+}
+.field:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+.form-card {
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
+}
+.preview-modern {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(34, 211, 238, 0.2),
+      transparent 28%
+    ),
+    linear-gradient(135deg, #07162f, #0d2448 50%, #102c58);
+  color: #fff;
+}
+.preview-minimalist {
+  background: #f8fafc;
+  color: #172033;
+}
+.preview-creative {
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(251, 113, 133, 0.35),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(45, 212, 191, 0.35),
+      transparent 28%
+    ),
+    linear-gradient(135deg, #fff7ed, #f5f3ff 48%, #ecfeff);
+  color: #27164a;
+}
+
+
+
+/* Question 19: Extra support for exactly 330px mobile screens */
+@media (max-width: 330px) {
+  .form-card {
+    border-radius: 20px;
+    padding: 16px;
+  }
+
+  h1,
+  h2 {
+    overflow-wrap: anywhere;
+  }
+
+  button {
+    max-width: 100%;
+  }
+}
+
+/* Question 19: Tablet layout support up to 770px */
+@media (min-width: 331px) and (max-width: 770px) {
+  .form-card {
+    padding: 22px;
+  }
+}
+
+/* Download Portfolio - Print as PDF */
+
+@media print {
+  .portfolio-action-buttons {
+    display: none !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  .modern-theme,
+  .minimalist-theme,
+  .creative-theme {
+    min-height: 100vh;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
